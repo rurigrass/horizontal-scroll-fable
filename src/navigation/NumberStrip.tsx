@@ -14,7 +14,7 @@ export function NumberStrip({ stripRef, tileCount, pageCount, onSelectTile }: Pr
   return (
     <div
       ref={stripRef}
-      className="no-scrollbar flex w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain py-3"
+      className="no-scrollbar flex w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain pt-4 pb-2"
     >
       {Array.from({ length: tileCount }, (_, i) => (
         <NumberTile key={i} number={(i % pageCount) + 1} onClick={() => onSelectTile(i)} />

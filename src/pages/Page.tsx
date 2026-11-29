@@ -15,11 +15,11 @@ export function Page({ page, number, ref }: Props) {
     <section
       ref={ref}
       aria-label={`Page ${number}: ${page.name}`}
-      className="absolute inset-0 touch-pan-y overflow-y-auto px-4 pt-1 pb-8 will-change-transform sm:px-8"
+      className="absolute inset-0 touch-pan-y overflow-x-hidden overflow-y-auto overscroll-y-contain px-4 pb-4 will-change-transform [container-type:size] sm:px-6 sm:pb-6"
     >
-      <div className="mx-auto flex max-w-3xl flex-col gap-1.5 overflow-hidden rounded-3xl bg-white shadow-lg">
-        <Box number={number} name={page.name} label="Top" className={`${page.top} ${page.text}`} />
-        <Box number={number} name={page.name} label="Bottom" className={`${page.bottom} ${page.text}`} />
+      <div className="space-y-3 overflow-hidden rounded-3xl bg-stone-200 shadow-xl">
+        <Box number={number} name={page.name} label="Top" className={page.top} />
+        <Box number={number} name={page.name} label="Bottom" className={page.bottom} />
       </div>
     </section>
   )
