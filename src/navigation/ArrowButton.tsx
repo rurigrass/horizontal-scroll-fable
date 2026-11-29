@@ -11,9 +11,9 @@ export function ArrowButton({ label, onClick, d }: Props) {
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="flex size-10 cursor-pointer items-center justify-center rounded-full text-stone-600 hover:bg-stone-200 hover:text-stone-900 active:bg-stone-300"
+      className="grid size-12 cursor-pointer place-items-center rounded-full bg-white/95 text-stone-900 shadow-md transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900 active:scale-95"
     >
-      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={d} />
       </svg>
     </button>

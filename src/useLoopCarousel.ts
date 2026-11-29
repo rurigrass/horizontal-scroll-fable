@@ -53,11 +53,15 @@ export function useLoopCarousel(count: number) {
 
     // Pages: each sits at its shortest wrapped distance from the centre.
     const half = count / 2
+    // Every page is the same width, so it is read once, before any writes.
+    const pageWidth = pageRefs.current[0]?.clientWidth ?? 0
     pageRefs.current.forEach((el, i) => {
       if (!el) return
       const d = mod(i - progress + half, count) - half
       // Half a pixel of tolerance, so a settled neighbour counts as off screen.
-      const visible = Math.abs(d) * el.clientWidth < el.clientWidth - 0.5
+      const visible = Math.abs(d) * pageWidth < pageWidth - 0.5
+      // A page that was already off screen and still is needs no update.
+      if (!visible && s.visible[i] === false) return
       el.style.transform = `translate3d(${d * 100}%, 0, 0)`
       el.style.visibility = visible ? 'visible' : 'hidden'
       // A page that has just left the screen goes back to the top.
